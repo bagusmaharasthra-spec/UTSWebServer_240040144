@@ -9,10 +9,9 @@ class Transaction {
         $this->conn = $db;
     }
 
-    // tambah transaksi
     public function tambahTransaksi($product_id, $jumlah) {
 
-        // ambil stok produk
+       
         $cekQuery = "SELECT stok FROM products
                      WHERE id = :id";
 
@@ -26,7 +25,7 @@ class Transaction {
 
         $stokSekarang = $data['stok'];
 
-        // validasi stok
+        
         if($jumlah > $stokSekarang){
 
             echo "Stok tidak cukup";
@@ -34,10 +33,10 @@ class Transaction {
             return false;
         }
 
-        // kurangi stok
+      
         $stokBaru = $stokSekarang - $jumlah;
 
-        // update stok produk
+      
         $updateQuery = "UPDATE products
                         SET stok = :stok
                         WHERE id = :id";
@@ -49,7 +48,7 @@ class Transaction {
 
         $updateStmt->execute();
 
-        // simpan transaksi
+       
         $query = "INSERT INTO " . $this->table . "
                   (product_id, jumlah)
                   VALUES
@@ -63,7 +62,7 @@ class Transaction {
         return $stmt->execute();
     }
 
-    // tampil transaksi
+   
     public function tampilTransaksi() {
 
         $query = "SELECT transactions.id,
