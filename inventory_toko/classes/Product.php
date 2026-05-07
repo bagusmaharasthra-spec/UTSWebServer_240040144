@@ -9,10 +9,10 @@ class Product {
         $this->conn = $db;
     }
 
-    // tambah produk
+    
     public function tambahProduk($nama, $jenis, $harga, $stok) {
 
-        // validasi stok
+        
         if($stok < 0){
             echo "Stok tidak boleh negatif";
             return false;
@@ -33,7 +33,7 @@ class Product {
         return $stmt->execute();
     }
 
-    // tampil produk
+    
     public function tampilProduk() {
 
         $query = "SELECT * FROM " . $this->table;
@@ -45,7 +45,7 @@ class Product {
         return $stmt;
     }
 
-    // ambil produk berdasarkan id
+    
     public function getProdukById($id){
 
         $query = "SELECT * FROM " . $this->table . "
@@ -60,10 +60,10 @@ class Product {
         return $stmt;
     }
 
-    // update produk
+    
     public function updateProduk($id, $nama, $jenis, $harga, $stok){
 
-        // validasi stok negatif
+        
         if($stok < 0){
             echo "Stok tidak boleh negatif";
             return false;
@@ -87,7 +87,7 @@ class Product {
         return $stmt->execute();
     }
 
-    // hapus produk
+    
     public function hapusProduk($id){
 
         $query = "DELETE FROM " . $this->table . "
@@ -100,16 +100,16 @@ class Product {
         return $stmt->execute();
     }
 
-    // tambah stok produk
+
     public function tambahStok($id, $stokTambah){
 
-        // validasi stok negatif
+        
         if($stokTambah < 0){
             echo "Stok tidak boleh negatif";
             return false;
         }
 
-        // ambil stok lama
+        
         $queryCek = "SELECT stok FROM " . $this->table . "
                      WHERE id = :id";
 
@@ -123,10 +123,10 @@ class Product {
 
         $stokLama = $data['stok'];
 
-        // stok baru
+        
         $stokBaru = $stokLama + $stokTambah;
 
-        // update stok
+      
         $query = "UPDATE " . $this->table . "
                   SET stok = :stok
                   WHERE id = :id";
